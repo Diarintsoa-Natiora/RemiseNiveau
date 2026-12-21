@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU003252 |
 | **Nom et prénom** | ANDRIANASOLO Diarintsoa Natiora|
 | **Date** | 21/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 4 heure|
 | **Dépôt public** | https://github.com/Diarintsoa-Natiora/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 16:00 | 3 | Mise en forme Bootstrap 5.3 sur liste.html et formulaire.html (tableau rayé + survol, pastilles d'état, bouton « Voir » en btn-outline-primary btn-sm, grille row/col-md-6 pour les dates, pied de page discret centré) | Vérification des espacements responsifs (my-4 my-md-5, bg-body-*) et du rendu sur mobile/tablette/desktop | Tester les liens/soumissions (F12), corriger les petites fautes d'orthographe (nouvels états, vérifier, syntaxe) |
 | 16:30 | 4 | Réponse sur le seuil de repli de la navigation Bootstrap (navbar-expand-md, moins de 768 px) et tests responsifs (F12 à 360 px, 768 px et 1280 px) avec captures dans journal/seance-01/captures/ | Vérification de l'absence de débordement horizontal global (enveloppe .table-responsive, text-nowrap sur badges/boutons) | Archiver les captures à jour et noter les éventuels ajustements de colonnes |
 | 17:00 | 5 | Structuration de detail.html selon la maquette Bootstrap 5.3 (.card / .card-body, en-tête flex avec pastille, bouton « Emprunter », <section> et .list-group pour l'historique) | Remplacement du <form> et des <label> détournés, correction de mb-6 inexistant et relecture sémantique |/ contrôle visuel final et mettre à jour le journal de bord |
-| | 6 | | | |
+| 17:25 | 6 | Défi niveau 3 (25 min, un au choix) : thème sombre (data-bs-theme + localStorage) sur liste.html, formulaire.html et detail.html | Synchronisation du bouton (syncThemeUI), gestion pageshow/storage et test en serveur local (file:// cloisonné) | Captures dans journal/seance-01/captures/ et validation finale du journal de bord |
 
 ### Questions posées par le TP
 
