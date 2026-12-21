@@ -18,7 +18,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
 | Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
 | CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
 | Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|14:10 | 1 | Squelette liste.html complété (11 trous), Ajout 3 équipements avec les nouvels etats| Aucune erreur détectée en raison de l'indisponibilité du validateur W3C , on a du utiliser l'extension local:HTMLValidate|  verfier les erreurs et essaie de trouver corriger les balises|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |

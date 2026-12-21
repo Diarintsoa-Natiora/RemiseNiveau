@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Équipements | Prêt de matériel</title>
+</head>
+<body>
+    <!-- header pour dire l'entete de la contenu -->
+<header>
+    <h1>Prêt de matériel</h1>
+    <!--  nav pour dire que il va contenir des liens de navigation -->
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="liste.html">Équipements</a>
+      <a href="formulaire.html">Nouveau prêt</a>
+    </nav>
+</header>
+   <!-- main pour dire le contenu generale -->
+  <main>
+    <h2>Équipements</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>VP-001</td><td>Vidéoprojecteur</td><td>Disponible</td>
+          <td><a href="detail.html?code=VP-001">Voir</a></td>
+        </tr>
+         <!-- à ajouter : 3 autres équipements -->
+        <tr>
+          <td>CHD-001</td><td>Cable HDMI</td><td>Prêté</td>
+          <td><a href="detail.html?code=CHD-001">Voir</a></td>
+        </tr>
+        <tr>
+          <td>OD-001</td><td>Ordinateur</td><td>Prêté</td>
+          <td><a href="detail.html?code=OD-001">Voir</a></td>
+        </tr>
+        <tr>
+          <td>MC-001</td><td>Micro</td><td>Disponible</td>
+          <td><a href="detail.html?code=MC-001">Voir</a></td>
+        </tr>
+       
+      </tbody>
+    </table>
+</main>
+
+  <footer>
+    <p>© 2026 ITUniversity</p>
+  </footer>
+</body>
+</html>
