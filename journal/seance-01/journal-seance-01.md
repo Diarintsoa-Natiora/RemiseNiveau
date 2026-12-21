@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |14:10 | 1 | Squelette liste.html complété (11 trous), Ajout 3 équipements avec les nouvels etats| Aucune erreur détectée en raison de l'indisponibilité du validateur W3C , on a du utiliser l'extension local:HTMLValidate|  verfier les erreurs et essaie corriger les balises|
-| | 2 | | | |
+|15:00 | 2 | Squelette formulaire.html complété (4 trous), Ajout 3 équipements dans le select| 1 type de champ nom correspondant | retrouver le bon syntaxe | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,7 +49,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : 
+`name` détermine la clé reçue par PHP lors de la soumission du formulaire ; `id` sert à cibler l'élément dans la page (dont la liaison avec `<label for="...">`).
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -61,27 +62,26 @@ Une ligne par étape, remplie pendant le travail.
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+### Échange n° 
 
-### Échange n° 2
+- **Partie / niveau** : Partie 1,niveau 1 — Questions ciblées : `<meta name="viewport">` et séparation `<thead>` / `<tbody>`
+- **Essai seul avant le prompt** : Brouillon rédigé sur le cadrage mobile (`width=device-width`, `initial-scale=1`) et les blocs de tableau
+- **Prompt envoyé** : À quoi sert `<meta name="viewport">` et pourquoi séparer `<thead>` et `<tbody>` ?
+- **Réponse retenue** : Le rôle de `viewport` avec `width=device-width` / `initial-scale=1`, et la séparation `<thead>` pour les en-têtes / `<tbody>` pour les données.
+- **Réponse rejetée ou modifiée** : l'IA donnait des définitions et explication difficile a comprendre, je lui ai dit de donner des analogies.
+- **Vérification effectuée** : Cohérence vérifiée avec les balises présentes dans `liste.html` et `formulaire.html` (`<meta name="viewport" content="width=device-width, initial-scale=1">`, `<thead>`, `<tbody>`).
+- **Apprentissage** : `viewport` évite le dézoom forcé sur mobile et `<thead>`/`<tbody>` rendent le tableau plus lisible, accessible et plus simple à cibler.
+### Échange n° 
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 2, niveau 1 — Différence entre `id` et `name` (et usage côté PHP)
+- **Essai seul avant le prompt** : Non précisé (lecture/comparaison des deux attributs sur `formulaire.html`)
+- **Prompt envoyé** : Quelle différence entre `id` et `name` ? Laquelle servira à PHP en séance 2 ?
+- **Réponse retenue** (résumé) : `id` identifie un élément de manière unique dans le DOM (CSS, JS, `<label for>`), tandis que `name` nomme le champ pour transmettre sa valeur au serveur (clés `$_POST` / `$_GET` en PHP).
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune modification majeure ; formulation conservée et enrichie avec le lien explicite vers `$_POST` / `$_GET`.
+- **Vérification effectuée** : Croisement avec `formulaire.html` (chaque champ `<input>`, `<select>`, `<textarea>` possède bien un `id` et un `name` distincts et cohérents) ; aucune erreur de syntaxe HTML.
+- **Apprentissage** : En PHP, c'est `name` qui définit la cle reçue a la soumission, alors que `id` sert a cibler l'element dans la page.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
