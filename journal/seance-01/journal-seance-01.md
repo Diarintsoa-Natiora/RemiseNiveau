@@ -157,8 +157,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
-
+| `localStorage` (`bs-theme`) désynchronisé d'une page à l'autre (`liste.html`, `formulaire.html`, `detail.html`) | Ouverture directe en `file://`, où certains navigateurs cloisonnent le stockage par fichier ou origine isolée | Tester et valider sur un serveur local (`http://127.0.0.1:...` ou Live Server) pour partager la même origine | Lancer le serveur local dès le début du TP et vérifier la persistance sur plusieurs pages/onglets |
+| Texte du bouton `#theme-toggle` ou `aria-pressed` décalé par rapport au thème affiché | Absence de synchronisation initiale ou de réévaluation après retour arrière / autre onglet | Appeler `syncThemeUI()` au chargement et écouter `pageshow` ainsi que `storage` | Centraliser la lecture de `data-bs-theme` et la mise à jour du bouton dans une fonction unique |
+| Effet `col-md-6` inversé lors du redimensionnement (`500 px` vs `900 px`) | Oubli du sens `min-width` de `md` en relecture : colonne testée sans `col-12` de repli sous `768 px` | Ajouter `col-12 col-md-6` sur les blocs et vérifier la largeur effective dans `F12` à `500 px` et `900 px` | Inspecter le layout aux deux extrêmes du breakpoint avant de valider l'intégration |
+| Débordement ou marges absentes sur un conteneur de page | Mauvais choix de classe utilitaire entre `.container` et `.container-fluid` sur l'enveloppe principale | Basculer sur `.container` pour le contenu centré et `.container-fluid` pour la barre de navigation pleine largeur | Fixer la règle de conteneur dans le gabarit de base dès la première page |
+| Classe `mb-6` sans effet sur `detail.html` | `mb-6` n'existe pas dans l'échelle d'espacement par défaut de Bootstrap 5.3 (0 à 5) | Remplacer par `mb-4` / `mb-5` ou un utilitaire existant | Vérifier les classes utilitaires dans l'inspecteur ou l'autocomplétion CSS |
+| Balisage de `detail.html` peu sémantique | Utilisation de `<form>` / `<label>` détournés pour l'affichage ou l'historique | Remplacer par `<section>`, `.card` / `.card-body`, en-tête flex et `.list-group` | Choisir la balise selon le rôle métier avant d'ajouter les classes Bootstrap |
 ---
 
 ## 5. Défi de niveau 3 (si réalisé)
