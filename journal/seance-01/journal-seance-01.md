@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|14:10 | 1 | Squelette liste.html complété (11 trous), Ajout 3 équipements avec les nouvels etats| Aucune erreur détectée en raison de l'indisponibilité du validateur W3C , on a du utiliser l'extension local:HTMLValidate|  verfier les erreurs et essaie de trouver corriger les balises|
+|14:10 | 1 | Squelette liste.html complété (11 trous), Ajout 3 équipements avec les nouvels etats| Aucune erreur détectée en raison de l'indisponibilité du validateur W3C , on a du utiliser l'extension local:HTMLValidate|  verfier les erreurs et essaie corriger les balises|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -44,6 +44,8 @@ Une ligne par étape, remplie pendant le travail.
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
 > Réponse :
+- **`name="viewport"`** : désigne la zone visible de la page dans la fenêtre du navigateur. 
+- **`la séparation de de thead et tbody `** permet une meilleure lisibilité du code, ciblage CSS/JS plus propre, accessibilité (lecteurs d'écran), et comportements utiles (ex. impression ou défilement).
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
