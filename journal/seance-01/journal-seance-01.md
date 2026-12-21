@@ -22,7 +22,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
 | CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
 | Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
