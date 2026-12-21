@@ -55,6 +55,7 @@ Une ligne par étape, remplie pendant le travail.
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
 > Réponse :
+la navigation se plie a partir de md c'est-à-dire en dessous de 768 px (largeur strictement inférieure à 768 px), et la classe qui commande ce seuil dans Bootstrap 5.3 est navbar-expand-md
 
 ---
 
