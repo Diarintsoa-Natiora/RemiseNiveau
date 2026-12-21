@@ -35,8 +35,8 @@ Une ligne par étape, remplie pendant le travail.
 |14:10 | 1 | Squelette liste.html complété (11 trous), Ajout 3 équipements avec les nouvels etats| Aucune erreur détectée en raison de l'indisponibilité du validateur W3C , on a du utiliser l'extension local:HTMLValidate|  verfier les erreurs et essaie corriger les balises|
 |15:00 | 2 | Squelette formulaire.html complété (4 trous), Ajout 3 équipements dans le select| 1 type de champ nom correspondant | retrouver le bon syntaxe | |
 | 16:00 | 3 | Mise en forme Bootstrap 5.3 sur liste.html et formulaire.html (tableau rayé + survol, pastilles d'état, bouton « Voir » en btn-outline-primary btn-sm, grille row/col-md-6 pour les dates, pied de page discret centré) | Vérification des espacements responsifs (my-4 my-md-5, bg-body-*) et du rendu sur mobile/tablette/desktop | Tester les liens/soumissions (F12), corriger les petites fautes d'orthographe (nouvels états, vérifier, syntaxe) |
-| | 4 | | | |
-| | 5 | | | |
+| 16:30 | 4 | Réponse sur le seuil de repli de la navigation Bootstrap (navbar-expand-md, moins de 768 px) et tests responsifs (F12 à 360 px, 768 px et 1280 px) avec captures dans journal/seance-01/captures/ | Vérification de l'absence de débordement horizontal global (enveloppe .table-responsive, text-nowrap sur badges/boutons) | Archiver les captures à jour et noter les éventuels ajustements de colonnes |
+| 17:00 | 5 | Structuration de detail.html selon la maquette Bootstrap 5.3 (.card / .card-body, en-tête flex avec pastille, bouton « Emprunter », <section> et .list-group pour l'historique) | Remplacement du <form> et des <label> détournés, correction de mb-6 inexistant et relecture sémantique |/ contrôle visuel final et mettre à jour le journal de bord |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -112,11 +112,11 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 6
 - **Partie / niveau :** partie 3, niveau 2
 - **Essai seul avant le prompt (durée, résultat) :** 4 min. J'hésitais entre `<button>` et `<a>` pour le lien « Voir » vers la fiche de détail .
-- **Prompt envoyé :** peux-ton utiliser la proprite de btn su <a>
+- **Prompt envoyé :** peux-ton utiliser la proprite de btn su `<a>`.
 - **Réponse retenue (résumé) :** utiliser `<a>` avec `btn btn-outline-primary btn-sm` pour conserver la navigation vers `detail.html?code=...`.
 - **Réponse rejetée ou modifiée, avec la raison :** `<button>` rejeté car il convient mieux aux actions sur la page courante (soumission, modale) qu'à un lien de détail.
 - **Vérification effectuée (documentation, test dans le navigateur, validateur) :** clic sur « Voir » dans le navigateur et vérification du survol (`:hover`) en fond bleu.
-- **Apprentissage (une phrase, avec vos mots) :** on peut utiliser les proprietes de btn su <a>.
+- **Apprentissage (une phrase, avec vos mots) :** on peut utiliser les proprietes de btn sur `<a>`.
 
 ### Échange n° 7
 - **Partie / niveau :** partie 3, niveau 3
@@ -126,6 +126,30 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison :** piste d'inventer une variante `bg-body-quaternary` rejetée car absente de la palette par défaut de Bootstrap 5.3.
 - **Vérification effectuée (documentation, test dans le navigateur, validateur) :** test de `footer` avec `border-top mt-4 mt-md-5 py-3 bg-body-tertiary` et contrôle de l'alignement avec `container`.
 - **Apprentissage (une phrase, avec vos mots) :** containe permet de centraliser le contenu en genral avec le header et le main, le texter-center va ensuite le centraliser pa rapport a son parent.
+
+### Échange n° 8
+- **Partie / niveau :** partie 4, niveau 2 (tests responsifs)
+- aucun echange
+
+
+
+### Échange n° 9
+- **Partie / niveau :** partie 5, fiche `detail.html`
+- **Essai seul avant le prompt (durée, résultat) :** 15 min. J'avais mis un `<form>`, des `<label>` avec `for="date_sortie"` / `date_retour` et `mb-6` sur la fiche de détail, sans carte ni historique structuré.J'vais suivi le principe dans la formulaire
+- **Prompt envoyé :** « voici la maquette demande , comment ameliorer mon code pour obtenir une visuel coherente »
+- **Réponse retenue (résumé) :** remplacer le `<form>` et les `<label>` par une `.card` (`.card-body`), un en-tête flex avec pastille, un lien « Emprunter », et une `<section>` avec `.list-group` pour l'historique ; supprimer `mb-6`.
+- **Réponse rejetée ou modifiée, avec la raison :** la grille `row`/`col-sm-4` avec `<label>` de mon brouillon a été rejetée car elle détournait des champs de formulaire pour afficher des métadonnées.
+- **Vérification effectuée (documentation, test dans le navigateur, validateur) :** relecture de la hiérarchie `h1` (`.h4`) / `h2` (`.h5`) et vérification de l'alignement de la pastille sur mobile et bureau.
+- **Apprentissage (une phrase, avec vos mots) :** on utilise card,section ,et au la classe list-group  , pour des eventuels details ou groupe d'information. pour les alignes visuels et structuration , on doit maitriser les flexbox
+
+### Échange n° 10
+- **Partie / niveau :** partie 5, compréhension des composants
+- **Essai seul avant le prompt (durée, résultat) :** 3 min. Je voulais m'assurer de bien distinguer les rôles de `.card`, `<section>` et des utilitaires Flexbox avant de les documenter.
+- **Prompt envoyé :** « explique tout lesnouveaux propriete et balise que tu utilise : card, section flex .. »
+- **Réponse retenue (résumé) :** distinction entre balises sémantiques (`<section>`, `<ul>`/`<li>`), composant `.card`/`.card-body`, `.list-group` et utilitaires flex (`d-flex`, `flex-wrap`, `justify-content-between`, `gap-2`).
+- **Réponse rejetée ou modifiée, avec la raison :** aucune modification ; la réponse a servi de base de vocabulaire pour le journal de bord.
+- **Vérification effectuée (documentation, test dans le navigateur, validateur) :** recoupe avec les classes présentes dans `detail.html` et la documentation Bootstrap 5.3.
+- **Apprentissage (une phrase, avec vos mots) :** associer `d-flex`, `flex-wrap` et `justify-content-between` permet d'aligner titre et badge proprement sans faire déborder l'écran étroit.
 
 ---
 
@@ -139,67 +163,69 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi (A, B, C ou D) :** A — Thème sombre (`data-bs-theme` sur `<html>`).
+- **Démarche suivie :** Mettre le bouton qui change le mode dans le nav mais a droite , grace a `me-auto` ;creation du script js , pour lecture de `localStorage` (`bs-theme`) au chargement pour appliquer l'attribut sur `document.documentElement`, synchronisation du libellé (du bouton) et de `aria-pressed`, puis la fonction generale qui permet de change le html en dark ou light.
+- **Résultat (captures dans `journal/seance-01/captures/`) :** bascule clair/sombre fonctionnelle sur `liste.html`.
+- **Limites constatées :** ouverture directe en `file://` susceptible d'isoler ou cloisonner `localStorage` selon le navigateur/origine (désynchronisation au changement de page), absence de synchronisation automatique du texte du bouton au premier chargement sans `syncThemeUI()`, et risque d'écrasement visuel si du CSS maison force des couleurs fixes ou si une extension de thème intervient.
 
-Pour le défi C (Tailwind), complétez la comparaison :
-
-| Critère | Bootstrap | Tailwind |
-|---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
-
----
 
 ## 6. Auto-évaluation finale (sans IA, de mémoire)
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> voici 4 balises :  
+- **`<header>`** : represente l'en-tête d'une page ou d'une section
+- **`<nav>`** : regroupe les liens de navigation principaux.
+- **`<main>`** : contient le contenu central et unique de la page 
+- **`<footer>`** : représente le pied de page de la page ou d'une section
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> Pour relier explicitement le texte du label au champ correspondant
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
 > 
+À 500 px : trop petit pour md → l'élément prend toute la largeur (100 %).
+
+À 900 px : assez grand pour md → l'élément prend la moitié (6 colonnes sur 12).
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> container : occupe  largeur du contenu mais avec un seuil tandis que container-fluid occupe toujours 100% de la largeur du contenu
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> ca depend de celui qui est charger en dernier
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Interet : tout est centraliser ,moins de reecriture de code
+> Cout: difficile pour les personalisations specifiques, dependance au framework
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire :** Je comprends mieux la structure et le rôle des balises HTML sémantiques.
+
+- **Une notion encore floue :** J'ai encore quelques difficultés à comprendre certaines classes spécifiques de Bootstrap et leur fonctionnement.
+
+- **Une ligne de code que je ne saurais pas expliquer (fichier, ligne) :** Actuellement, je suis capable d'expliquer toutes les lignes de code utilisées. mais des-fois j'oublie le role de quelque class bootstrap
+
+- **Part du travail assistée par l'IA (estimation en %) :** Environ 30 %.
+
+- **Question à poser en début de séance 2 :** Comment fonctionne la communication entre un formulaire HTML et PHP ? 
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
