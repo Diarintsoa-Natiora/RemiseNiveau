@@ -8,7 +8,7 @@
 | **Durée réelle** | 4 heure|
 | **Dépôt public** | https://github.com/Diarintsoa-Natiora/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `8d6282c` — `Merge branch 'seance-01'` (tag `seance-01`)|
 
 ---
 
