@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 11:05| 1 | Squelette schema.sql,db.php et init.php complétés (10 trous) J'ai compété les trous ensuite exécuter php init.php pour créer le fichier pret.sqlite| Dans le fichier db.php et init.php , j'avais du mal retrouver les codes manquants| j'ai du demander la signification des fonctions et se documenter pour trouver  : exc,sqlite,ERRMODE_EXCEPTION,FETCH_ASSOC ...|
-| | 2 | | | |
+| 11:52| 2 | Squelette liste.php modifié et complété (5 trous) , on a dynamisé l'affichage des equipements en utilisant directement les données dans la base , on a applique les pastilles pour l'etat| ecriture imbrique de la condition pour la detection des etats et la determination des classes | se documenter sur l'ecriture des condtion ->  condtion ? si vrai : si faux |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -51,6 +51,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
 > Réponse :
+- la différence entre `<?= ... ?>` et `<?php echo ... ?>` est juste le syntaxe , les deux servent a afficher des variables php
+- `(int)` est necessaire pour caster les donnees  issus du server en numerique (au cas c'est un caractere ,...)
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
