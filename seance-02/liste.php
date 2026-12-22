@@ -3,6 +3,7 @@
 
     $pdo = connecter();
     $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    $message = $_GET['message'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -50,6 +51,11 @@
     </header>
     <!-- main pour dire le contenu generale -->
     <main class="container my-4 my-md-5 px-4">
+        <?php if ($message): ?>
+            <div class="alert alert-success" role="alert">
+                <?= e($message) ?>
+            </div>
+        <?php endif; ?>
         <h2>Équipements</h2>
         <table class="table table-striped table-hover">
         <thead>
@@ -71,7 +77,7 @@
                         $etatClass = $eq['etat'] === 'Disponible'? 'success' : ($eq['etat'] ==='En panne'? 'danger' : 'warning');
                     ?>
                     <td><span class="badge text-bg-<?= $etatClass ?>"><?= e($eq['etat']) ?></span></td>
-                    <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="detail.php?equipement=<?= (int) $eq['id'] ?>">Voir</a></td>
                     </tr>
                 <?php endforeach; ?>
             <?php endif; ?>

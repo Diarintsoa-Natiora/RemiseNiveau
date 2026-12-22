@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 11:05| 1 | Squelette schema.sql,db.php et init.php complétés (10 trous) J'ai compété les trous ensuite exécuter php init.php pour créer le fichier pret.sqlite| Dans le fichier db.php et init.php , j'avais du mal retrouver les codes manquants| j'ai du demander la signification des fonctions et se documenter pour trouver  : exc,sqlite,ERRMODE_EXCEPTION,FETCH_ASSOC ...|
 | 11:52| 2 | Squelette liste.php modifié et complété (5 trous) , on a dynamisé l'affichage des equipements en utilisant directement les données dans la base , on a applique les pastilles pour l'etat| ecriture imbrique de la condition pour la detection des etats et la determination des classes | se documenter sur l'ecriture des condtion ->  condtion ? si vrai : si faux |
-| | 3 | | | |
+|12:30 | 3 |j'ai rendu le formulaire operationnel(mettre le traitement dans la meme page),rendre la liste deroulanate de la formulaire dynamique, si on envoie un parametre dans l'url formulaire.php : l'equipement correspondant sera preselectionne, valider les valeurs saisies dans le traitement et retourne des messages en cas d'erreur, les valeurs affiches sont echappes et les requetes sont preparees ,  en cas de reussite d'emprunt : on modifie l'etat et on redirige la page vers liste.php| se souvenir  des fonctions cles comme filter_var($email, FILTER_VALIDATE_EMAIL),des variables cles comme $_SERVER['REQUEST_METHOD']| Se documenter et appliquer les valeurs et code correcte |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -57,6 +57,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
 > Réponse :
+- apres enregistrement , la page se recharge normalement, sans redirection , il va afficher une fenetre , si on accepte , il va enregister une deuxieme fois 
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -72,12 +73,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide |L'interface enmpeche la soumission,en cas de manipulation ,une deuxieme validation cote server est mise en place | Oui |
+| E-mail invalide | l'email invalide est directemnt renvoye |Oui |
+| Retour antérieur à la sortie | en cas de date anterieur , une erreur est affichee | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | si tout est reussi, l'etat de l'equipement change en Prete| Oui |
+| Actualisation (F5) après enregistrement | Rechargement normal de la page| oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Une verification cote serveur detecte cet anomalie| oui |
 
 ---
 

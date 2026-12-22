@@ -1,3 +1,22 @@
+<?php
+    require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+
+    if (!isset($_GET['equipement'])) {
+        die('Équipement non spécifié.');
+    }
+
+    $equipementId = (int) $_GET['equipement'];
+    $equipement = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+    $equipement->execute([$equipementId]);
+    $equipement = $equipement->fetch();
+    
+    if (!$equipement) {
+        die('Équipement introuvable.');
+    }
+
+?>    
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -46,13 +65,16 @@
         <div class="card mb-4">
             <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
-                <h1 class="h4 mb-0">VP-001 · Vidéoprojecteur</h1>
-                <span class="badge rounded-pill text-bg-success">Disponible</span>
+                <h1 class="h4 mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h1>
+                 <?php
+                    $etatClass = $equipement['etat'] === 'Disponible'? 'success' : ($equipement['etat'] ==='En panne'? 'danger' : 'warning');
+                 ?>
+                <span class="badge rounded-pill text-bg-<?= $etatClass ?>"><?= e($equipement['etat']) ?></span>
             </div>
 
             <p class="text-body-secondary mb-3">Salle B12 · acheté en 2023</p>
 
-            <a href="formulaire.php?code=VP-001" class="btn btn-primary">Emprunter</a>
+            <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary">Emprunter</a>
             </div>
         </div>
 
