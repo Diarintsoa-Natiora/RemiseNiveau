@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** |https://github.com/Diarintsoa-Natiora/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** |  `4600fe7` — `partie 7 et auto evaluation` |
 | **Système et version de PHP** | Windows et php 8.2.12|
 
 ---
