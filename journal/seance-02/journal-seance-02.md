@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 11:05| 1 | Squelette schema.sql,db.php et init.php complétés (10 trous) J'ai compété les trous ensuite exécuter php init.php pour créer le fichier pret.sqlite| Dans le fichier db.php et init.php , j'avais du mal retrouver les codes manquants| j'ai du demander la signification des fonctions et se documenter pour trouver  : exc,sqlite,ERRMODE_EXCEPTION,FETCH_ASSOC ...|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -44,6 +44,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
 > Réponse :
+- Au premier lancement du `php init.php` ,le fichier pret.sqlite est crée, au second, il n'y pas de changement
+- `PDO::ERRMODE_EXCEPTION` permet de relever les erreurs SQL et les exceptions
+- le fichier `.sqlite` n'est pas versionnee car il a ete placer dans gitignore
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
