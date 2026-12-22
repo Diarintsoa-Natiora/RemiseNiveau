@@ -57,7 +57,7 @@
                 $message = 'Prêt enregistré avec succès !';
                 $pdo->commit();
 
-                header('Location: liste.php?message=' . urlencode($message));
+                header('Location: detail.php?equipement=' . urlencode($equipement));
                 exit;
             } catch (PDOException $e) {
                 $erreurs[] = 'Une erreur s\'est produite lors de la transaction.';
