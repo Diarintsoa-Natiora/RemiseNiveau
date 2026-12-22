@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |12:30 | 3 |j'ai rendu le formulaire operationnel(mettre le traitement dans la meme page),rendre la liste deroulanate de la formulaire dynamique, si on envoie un parametre dans l'url formulaire.php : l'equipement correspondant sera preselectionne, valider les valeurs saisies dans le traitement et retourne des messages en cas d'erreur, les valeurs affiches sont echappes et les requetes sont preparees ,  en cas de reussite d'emprunt : on modifie l'etat et on redirige la page vers liste.php| se souvenir  des fonctions cles comme filter_var($email, FILTER_VALIDATE_EMAIL),des variables cles comme $_SERVER['REQUEST_METHOD']| Se documenter et appliquer les valeurs et code correcte |
 | 13:40| 4 | J'ai rendu la page detail.php dynamique(affiche de l'equipement reel et ses historiques, le bouton emprunter est disponible si l'equipement l'est , le bouton emprunter ramene directment vers le formulaire en preselectionnant l'equipement), apres avoir soumis un pret on est directement rediriger vers le details de l'equipement,  | comment on affiche l'erreur 404  | on utilise  http_response_code(404);|
 | 14:10 | 5 | J'ai distingue 36 ligne de code idnetique sur les 5 pages operationels ,j'ai factorise le header et le footer en creeant le fichier dans inc|  c'etait de choisir entre include ou require| j'ai choisi include |
-| | 6 | | | |
+| 14:29| 6 | j' ai effectue des test conceranation l'injection sql et faille Xss| pas trop de difficulte rencontre | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -66,7 +66,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : 
+- Non, la requête préparée ne suffit pas à protéger toute l'application. Elle protège uniquement la base de données contre les injections SQl
+- Non , ils ne sont pas interchangeable car: il n'agit au meme endroit , l'autre sert proteger contre les entrer et l'autre contre les sorties ,
 
 ---
 
@@ -87,19 +89,22 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+- **Requête avec concaténation** (copiez la ligne de code) : `$equipements = $pdo->query("SELECT * FROM equipements WHERE designation LIKE '%$q%'")->fetchAll();`
+- **Recherche normale** (valeur saisie et résultat) : Saisie : `Video` → Affiche uniquement les équipements contenant « DVideo ».
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+  - *Requête obtenue :* `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%'`
+  - *Résultat affiché :* la condition est toujours correcte.
+  - *Explication :* `'1'='1` est interprete comme un srcipt sql
+- **Correction appliquée** (copiez la ligne de code) : `$stmt = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE ?"); $stmt->execute(["%$q%"]);`
+- **Résultat après correction** : Aucun équipement trouvé (la saisie `' OR '1'='1` est traitée comme du simple texte littéral).
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<li class="list-group-item"><?= $pret['emprunteur'] ?></li>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : Une fenêtre d'alerte (`XSS`) s'ouvre automatiquement au chargement de la page.
+- **Explication** : Sans échappement HTML, le navigateur interprète les balises `<script>` issues de la base de données comme du code JavaScript exécutable.
+- **Correction appliquée et résultat** : `<li class="list-group-item"><?= e($pret['emprunteur']) ?></li>` → Le texte `<script>alert('XSS')</script>` s'affiche tel quel à l'écran sans exécuter de code.
 
 ---
 

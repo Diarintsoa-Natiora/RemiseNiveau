@@ -1,9 +1,21 @@
 <?php
     require __DIR__ . '/inc/db.php';
 
+    $search = trim($_GET['q'] ?? '');
     $pdo = connecter();
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    if($search !== '') {
+        $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
+        $stmt->execute(["%$search%"]);
+        $equipements = $stmt->fetchAll();
+
+        //  $stmt = $pdo->query("SELECT * FROM equipements WHERE designation LIKE '%$search%' ORDER BY reference");
+        // $equipements = $stmt->fetchAll();
+    } else {
+       $stmt = $pdo->query('SELECT * FROM equipements  ORDER BY reference');
+       $equipements = $stmt->fetchAll();
+    }
     $message = $_GET['message'] ?? '';
+
 ?>
 
 <!DOCTYPE html>
@@ -27,6 +39,14 @@
             </div>
         <?php endif; ?>
         <h2>Équipements</h2>
+        <div class="mt-4 mb-3">
+            <form action="" method="get">
+                <div class="input-group">
+                    <input type="text"  name="q" placeholder="Rechercher un équipement..." value="<?= e($_GET['search'] ?? '') ?>">
+                    <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
+                </div>
+            </form>
+        </div>
         <table class="table table-striped table-hover">
         <thead>
             <tr>
