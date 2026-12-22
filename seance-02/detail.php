@@ -63,7 +63,14 @@
                     <li class="list-group-item">Aucun prêt enregistré pour cet équipement.</li>
                 <?php else: ?>
                     <?php foreach($historique as $pret): ?>
-                        <li class="list-group-item"><?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?? 'Non précisé' ?></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>
+                                <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue'] ?? 'Non précisé') ?>
+                            </span>
+                            <?php if ($pret['date_retour_effective'] === null): ?>
+                                <a href="retour.php?pret=<?= (int) $pret['id'] ?>" class="btn btn-sm btn-outline-success ms-2">Retour</a>
+                            <?php endif; ?>
+                        </li>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </ul>
