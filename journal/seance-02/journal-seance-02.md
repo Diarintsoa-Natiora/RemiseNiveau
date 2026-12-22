@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11:52| 2 | Squelette liste.php modifié et complété (5 trous) , on a dynamisé l'affichage des equipements en utilisant directement les données dans la base , on a applique les pastilles pour l'etat| ecriture imbrique de la condition pour la detection des etats et la determination des classes | se documenter sur l'ecriture des condtion ->  condtion ? si vrai : si faux |
 |12:30 | 3 |j'ai rendu le formulaire operationnel(mettre le traitement dans la meme page),rendre la liste deroulanate de la formulaire dynamique, si on envoie un parametre dans l'url formulaire.php : l'equipement correspondant sera preselectionne, valider les valeurs saisies dans le traitement et retourne des messages en cas d'erreur, les valeurs affiches sont echappes et les requetes sont preparees ,  en cas de reussite d'emprunt : on modifie l'etat et on redirige la page vers liste.php| se souvenir  des fonctions cles comme filter_var($email, FILTER_VALIDATE_EMAIL),des variables cles comme $_SERVER['REQUEST_METHOD']| Se documenter et appliquer les valeurs et code correcte |
 | 13:40| 4 | J'ai rendu la page detail.php dynamique(affiche de l'equipement reel et ses historiques, le bouton emprunter est disponible si l'equipement l'est , le bouton emprunter ramene directment vers le formulaire en preselectionnant l'equipement), apres avoir soumis un pret on est directement rediriger vers le details de l'equipement,  | comment on affiche l'erreur 404  | on utilise  http_response_code(404);|
-| | 5 | | | |
+| 14:10 | 5 | J'ai distingue 36 ligne de code idnetique sur les 5 pages operationels ,j'ai factorise le header et le footer en creeant le fichier dans inc|  c'etait de choisir entre include ou require| j'ai choisi include |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -62,6 +62,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
 > Réponse :
+- J'ai distingue 36 lignes de code identique sur 5 pages , `include` et `require` jouent le meme role mais la difference c'est que require est un peu `masika` , en cas d'erreur fatale , il arrete directement le script
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
