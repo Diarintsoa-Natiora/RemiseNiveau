@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU003252|
 | **Nom et prénom** | ANDRIANASOLO Diarintsoa Natiora |
 | **Date** | 22/12/2026|
-| **Durée réelle** | |
+| **Durée réelle** | 3 :30|
 | **Dépôt public** |https://github.com/Diarintsoa-Natiora/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  `4600fe7` — `partie 7 et auto evaluation` |
@@ -308,8 +308,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
 > 
-- il y une repetition des codes avant l'utilisation des include
 - le traitement n'est pas encore separe
+- route non organise
 
 
 ---
@@ -321,8 +321,9 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucun 
 - **Part du travail assistée par l'IA** (estimation en %) : 20 %
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1. traitement non separe
-  2. repetion des imports des css et script js
+  1. traitement non separe (dans le meme page)
+  2. les routes ne sont pas centralise
+  3. tout le code source sont exposes 
 
 - **Question à poser en début de séance 3** :
 comment on gerer les connexions  en postgres et les changements necessaires
