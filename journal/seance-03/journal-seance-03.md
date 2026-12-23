@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |13: 12 | 2 | j'ai completer tous les trous du fichier router.php et routes.php , j'ai ensuite modifier index.php pour bracnher le tout : intercepte les requetes ,normaliser ,parcourir les routes existantes et executer la methode | utilisation exacte de chaque fonction (repartir) , erreur et les acionts n'ont pas ete pas encore defini | lire les erreurs et modifie l'appelle de (repartir) , creer les fonctions non definie |
 | 14:47| 3 | Apres avoir compris tous les notions de routages , j'ai migrer l'application : definition des routes et les actions correspondantes selon les methoodes ,cahngement de tous l'appelle de route dans l'application ; j'ai aussi dynamiser l'affichage de la page en centralisant dans un layout et le gabarit en utilisant la fonction 'vue' pour afficher dynamiquement une page avec les donnees | non maitrise des fonctions : obsextract, ob_start et ob_get_clean.,| j'ai du me document et adapter les fonctions selon mes connaissances acquises|
 |19:44 | 4 | j'ai tester tous les routes| sur les methodes post | utiliser le powershell en utilisant curl |
-| | 5 | | | |
+| 20:19 | 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -91,10 +91,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : Apres avoir tester http://localhost:8000/pret.sqlite , le fichier a ete directement telecharger.
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : apres avoir tester ces url , tout le resultat est 404 not found
+- **Explication du risque** :  si on ne centralise pas le dossier racine a exposer par le navigteur , tout le code source peut etre obtenu a partir du navigateur 
+- **Règle d'architecture retenue** : il faut centraliser la racine dans un dossier dedie pour intercepter juste les url , on y met que les fichiers qu'on peut exposer au public , ex: css
 
 ---
 
