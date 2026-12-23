@@ -49,3 +49,25 @@ function rediriger(string $path = ''){
     header('Location: ' . url($path));
     exit;
 }
+
+function definir_flash(string $message, string $type = 'success'): void
+{
+    
+    $_SESSION['flash'] = [
+        'message' => $message,
+        'type'    => $type,
+    ];
+}
+
+function recuperer_flash(): ?array
+{
+    
+    if (!isset($_SESSION['flash'])) {
+
+        return null;
+    }
+
+    $flash = $_SESSION['flash'];
+    unset($_SESSION['flash']); 
+    return $flash;
+}

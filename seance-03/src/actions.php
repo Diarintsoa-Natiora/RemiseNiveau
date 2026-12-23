@@ -109,6 +109,7 @@
 
                 $message = 'Prêt enregistré avec succès !';
                 $pdo->commit();
+                definir_flash($message);
 
                 rediriger('/equipements/' . urlencode($equipement));
                 exit;
@@ -156,6 +157,8 @@
 
             $message = 'Retour de prêt enregistré avec succès !';
             $pdo->commit();
+
+            definir_flash($message);
 
             rediriger('/equipements/' . urlencode($equipement_id));
 

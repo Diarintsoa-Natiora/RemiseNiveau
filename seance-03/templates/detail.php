@@ -1,3 +1,9 @@
+<?php $flash = recuperer_flash(); ?>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>" role="alert">
+        <?= e($flash['message']) ?>
+    </div>
+<?php endif; ?>
 <a href=<?= url('/equipements') ?> class="btn btn-outline-secondary btn-sm mb-3">← Retour à la liste</a>
 
 <div class="card mb-4">

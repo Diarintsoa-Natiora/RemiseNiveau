@@ -1,4 +1,5 @@
 <?php
+session_start();
 include __DIR__ . '/../src/config.php';
 include __DIR__ . '/../src/router.php';
 include __DIR__ . '/../src/actions.php';

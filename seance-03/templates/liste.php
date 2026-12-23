@@ -5,6 +5,11 @@
         <?= e($message) ?>
     </div>
 <?php endif; ?>
+<?php if ($flash = recuperer_flash()): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>" role="alert">
+        <?= e($flash['message']) ?>
+    </div>
+<?php endif; ?>
 <div class="mt-4 mb-3">
     <form action="/equipements" method="get">
         <div class="input-group">
