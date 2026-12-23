@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 12:45| 1 | J'ai lancer le server par :php -S localhost:8000 -t public ,dans le public j'ai creer index.php qui intercerpete tous les url et les normalise ,j'ai fais en sorte que la connexion PDO ne sera ouverte qu'une seul fois par requete,j'ai aussi declerer les configurations dans config.php| je ne savais pas la fonction qui supprime un carcatrere `/` a la fin , je ne savais pas comment n'ouvrir qu'une seule fois la connexion | je me suis documenter , et j'ai trouver `rtrim`, pour la connexion :declarer une variable pdo static |
 |13: 12 | 2 | j'ai completer tous les trous du fichier router.php et routes.php , j'ai ensuite modifier index.php pour bracnher le tout : intercepte les requetes ,normaliser ,parcourir les routes existantes et executer la methode | utilisation exacte de chaque fonction (repartir) , erreur et les acionts n'ont pas ete pas encore defini | lire les erreurs et modifie l'appelle de (repartir) , creer les fonctions non definie |
-| | 3 | | | |
+| 14:47| 3 | Apres avoir compris tous les notions de routages , j'ai migrer l'application : definition des routes et les actions correspondantes selon les methoodes ,cahngement de tous l'appelle de route dans l'application ; j'ai aussi dynamiser l'affichage de la page en centralisant dans un layout et le gabarit en utilisant la fonction 'vue' pour afficher dynamiquement une page avec les donnees | non maitrise des fonctions : obsextract, ob_start et ob_get_clean.,| j'ai du me document et adapter les fonctions selon mes connaissances acquises|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -63,7 +63,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : 
+- seul un fichier est accessible depuis le navigateur
+- chaque ancienne page contenait une repetion de code (en-tete,pieds de page ...) ,maintenant tout est centraliser en utilisant le lyaout et le gabarit pour le contenu
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 

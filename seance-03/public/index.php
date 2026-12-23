@@ -4,7 +4,7 @@ include __DIR__ . '/../src/router.php';
 include __DIR__ . '/../src/actions.php';
 include __DIR__ . '/../src/helpers.php';
 
-header('Content-Type: text/plain; charset=UTF-8');
+header('Content-Type: text/html; charset=UTF-8');
 
 $routes = require __DIR__ . '/../src/routes.php';
 

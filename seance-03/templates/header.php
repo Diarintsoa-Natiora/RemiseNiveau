@@ -1,3 +1,7 @@
+
+ <?php
+    $current_path = chemin_courant();
+ ?>
  <header>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid">
@@ -8,13 +12,13 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.php">Accueil</a>
+                            <a class="nav-link <?= $current_path === '/' ? 'active' : '' ?>" href=<?= url('/') ?> >Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active " aria-current="page" href="liste.php">Équipements</a>
+                            <a class="nav-link <?= $current_path === '/equipements' ? 'active' : '' ?>" href=<?= url('/equipements') ?>>Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link "  href="formulaire.php">Nouveau prêt</a>
+                            <a class="nav-link <?= $current_path === '/prets/nouveau' ? 'active' : '' ?>"  href=<?= url('/prets/nouveau') ?>>Nouveau prêt</a>
                         </li>
                     </ul>
                     <button

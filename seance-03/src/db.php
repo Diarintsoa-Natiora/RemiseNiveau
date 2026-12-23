@@ -1,9 +1,9 @@
 <?php
-const DB_FILE = __DIR__ . '/../data/pret.sqlite';
 
 function connecter(): PDO
 {
     static $pdo = null;
+
     if($pdo == null){
         $pdo = new PDO('sqlite:' . DB_FILE);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -14,8 +14,3 @@ function connecter(): PDO
     return $pdo;
 }
 
-// Échappe un texte avant affichage dans une page HTML
-function e(?string $texte): string
-{
-    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
-}
