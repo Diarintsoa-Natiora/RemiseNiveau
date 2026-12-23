@@ -1,46 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accueil | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
+<?php
+header('Content-Type: text/plain; charset=UTF-8');
 
-</head>
-<body>
-    <!-- header pour dire l'entete de la contenu -->
-    <?php include __DIR__ . '/inc/header.php'; ?>
-    <!-- main pour dire le contenu generale -->
-    <main class="container my-4 my-md-5 px-4">
-        <h1> Accueil</h1>
-    </main>
-    <?php include __DIR__ . '/inc/footer.php'; ?>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
- <script>
-  const toggleBtn = document.getElementById('theme-toggle');
-  const root = document.documentElement;
-
-  function syncThemeUI() {
-    const isDark = root.getAttribute('data-bs-theme') === 'dark';
-    if (toggleBtn) {
-      toggleBtn.textContent = isDark ? 'Mode clair' : 'Mode sombre';
-      toggleBtn.setAttribute('aria-pressed', String(isDark));
-    }
-  }
-
-  const saved = localStorage.getItem('bs-theme');
-  if (saved === 'dark' || saved === 'light') {
-    root.setAttribute('data-bs-theme', saved);
-  }
-  syncThemeUI();
-
-  toggleBtn?.addEventListener('click', () => {
-    const next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-bs-theme', next);
-    localStorage.setItem('bs-theme', next);
-    syncThemeUI();
-  });
-</script>
-</body>
-</html>
+echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
+echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
+echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
+echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";

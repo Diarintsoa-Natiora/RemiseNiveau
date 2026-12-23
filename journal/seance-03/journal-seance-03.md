@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 12:45| 1 | J'ai lancer le server par :php -S localhost:8000 -t public ,dans le public j'ai creer index.php qui intercerpete tous les url et les normalise ,j'ai fais en sorte que la connexion PDO ne sera ouverte qu'une seul fois par requete,j'ai aussi declerer les configurations dans config.php| je ne savais pas la fonction qui supprime un carcatrere `/` a la fin , je ne savais pas comment n'ouvrir qu'une seule fois la connexion | je me suis documenter , et j'ai trouver `rtrim`, pour la connexion :declarer une variable pdo static |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -49,6 +49,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
 > Réponse :
+ - avant le rtrim ,   /equipements et /equipements/ on ete interprete differement , il etait deux url differents
+ - apres le rtrim ,   /equipements et /equipements/ on ete interprete de la meme facon , ils  on ete toujours lu comme /equipements
+ - pour etablir un seul point d'entre unique pour les routes   (ici :index.php)
+ - pour la protection : seul les fichiers dans public sont disponible depuis le navigateur
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
