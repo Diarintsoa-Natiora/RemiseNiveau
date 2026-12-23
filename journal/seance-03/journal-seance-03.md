@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 12:45| 1 | J'ai lancer le server par :php -S localhost:8000 -t public ,dans le public j'ai creer index.php qui intercerpete tous les url et les normalise ,j'ai fais en sorte que la connexion PDO ne sera ouverte qu'une seul fois par requete,j'ai aussi declerer les configurations dans config.php| je ne savais pas la fonction qui supprime un carcatrere `/` a la fin , je ne savais pas comment n'ouvrir qu'une seule fois la connexion | je me suis documenter , et j'ai trouver `rtrim`, pour la connexion :declarer une variable pdo static |
 |13: 12 | 2 | j'ai completer tous les trous du fichier router.php et routes.php , j'ai ensuite modifier index.php pour bracnher le tout : intercepte les requetes ,normaliser ,parcourir les routes existantes et executer la methode | utilisation exacte de chaque fonction (repartir) , erreur et les acionts n'ont pas ete pas encore defini | lire les erreurs et modifie l'appelle de (repartir) , creer les fonctions non definie |
 | 14:47| 3 | Apres avoir compris tous les notions de routages , j'ai migrer l'application : definition des routes et les actions correspondantes selon les methoodes ,cahngement de tous l'appelle de route dans l'application ; j'ai aussi dynamiser l'affichage de la page en centralisant dans un layout et le gabarit en utilisant la fonction 'vue' pour afficher dynamiquement une page avec les donnees | non maitrise des fonctions : obsextract, ob_start et ob_get_clean.,| j'ai du me document et adapter les fonctions selon mes connaissances acquises|
-| | 4 | | | |
+|19:44 | 4 | j'ai tester tous les routes| sur les methodes post | utiliser le powershell en utilisant curl |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -77,15 +77,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 OK| Il affiche la page d'accueil ,donc oui|
+| `GET /equipements/` | 200 OK | En utilisant chemin_couran() , l'URL a ete toujours reonnu, donc oui |
+| `GET /equipements/3?q=x` |200 OK |oui , car on a deja separer le chemin et paramettre avant preg_match
+| `GET /equipements/999` | Erreur 404 | oui car, l'equipement est introuvable|
+| `GET /equipements/abc` | Erreur 404 | oui, car l'url n'est pas reconnu, on accepte pas les char mais seul des chiffres  |
+| `POST /equipements` | Erreur 405|Oui , car le methode n'est pas approprie pour l'url |
+| `GET /prets/3/retour` | 200 ok |il affiche le formulaire de rendu , donc ok |
+| `POST /prets/3/retour` (prêt déjà rendu) | Erreur 404| le pret est introuvable ou deja retourner don ok |
+| `GET /index.php` | Erreur 404| la page est introuvable ok|
 
 ---
 

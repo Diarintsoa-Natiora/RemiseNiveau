@@ -13,4 +13,4 @@ $URI = $_SERVER['REQUEST_URI'] ;
 $Chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $Requête  = $_SERVER['QUERY_STRING'] ?? '';
 
-repartir($Methode, $Chemin,$routes);
+repartir($Methode, chemin_courant(),$routes);

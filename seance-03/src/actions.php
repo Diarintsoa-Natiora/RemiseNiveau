@@ -130,9 +130,14 @@
     $date_retour_effective = $_POST['date_retour_effective'] ?? '';
     $equipement_id = $_POST['equipement'] ?? '';
 
-    $prets = $pdo->prepare("SELECT * FROM prets WHERE id = ?");
+    $prets = $pdo->prepare("SELECT * FROM prets WHERE id = ? and date_retour_effective IS NULL");
     $prets->execute([$id]);
     $pret = $prets->fetch();
+
+    if(!$pret) {
+        erreur(404, ['Prêt introuvable ou déjà retourné.']);
+        exit;
+    }
 
     if (empty($date_retour_effective)) {
         $erreurs[] = 'La date de retour effectif est obligatoire.';

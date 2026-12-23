@@ -12,7 +12,7 @@
 
     <p class="text-body-secondary mb-3">Salle B12 · acheté en 2023</p>
     <?php if($equipement['etat'] === 'Disponible'): ?>
-        <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary">Emprunter</a>
+        <a href=<?= url('/prets/nouveau?equipement='. (int) $equipement['id'])?>  class="btn btn-primary">Emprunter</a>
     <?php else: ?>
         <button type="button" class="btn btn-secondary" disabled>L'Équipement n'est pas disponible</button>
     <?php endif; ?>
