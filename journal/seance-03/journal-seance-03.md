@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 12:45| 1 | J'ai lancer le server par :php -S localhost:8000 -t public ,dans le public j'ai creer index.php qui intercerpete tous les url et les normalise ,j'ai fais en sorte que la connexion PDO ne sera ouverte qu'une seul fois par requete,j'ai aussi declerer les configurations dans config.php| je ne savais pas la fonction qui supprime un carcatrere `/` a la fin , je ne savais pas comment n'ouvrir qu'une seule fois la connexion | je me suis documenter , et j'ai trouver `rtrim`, pour la connexion :declarer une variable pdo static |
-| | 2 | | | |
+|13: 12 | 2 | j'ai completer tous les trous du fichier router.php et routes.php , j'ai ensuite modifier index.php pour bracnher le tout : intercepte les requetes ,normaliser ,parcourir les routes existantes et executer la methode | utilisation exacte de chaque fonction (repartir) , erreur et les acionts n'ont pas ete pas encore defini | lire les erreurs et modifie l'appelle de (repartir) , creer les fonctions non definie |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -57,6 +57,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+- l'operateur spread permet de passer directement le tableau  comme argument de la methode $action , en le deballant (ex: [3,2] -> $action(3,2)) 
+- il faut distinguer 404 et 405 pour l'erreur renvoie est claire , soit l'url n'existe pas soit la methode http n'est pas autorise
+- l'interet de convertir est d'eviter les typage strict car preg_match retourne toujours des char, 
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 

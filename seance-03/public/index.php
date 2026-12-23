@@ -1,7 +1,16 @@
 <?php
+include __DIR__ . '/../src/config.php';
+include __DIR__ . '/../src/router.php';
+include __DIR__ . '/../src/actions.php';
+include __DIR__ . '/../src/helpers.php';
+
 header('Content-Type: text/plain; charset=UTF-8');
 
-echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
-echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
-echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
-echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
+$routes = require __DIR__ . '/../src/routes.php';
+
+$Methode = $_SERVER['REQUEST_METHOD'] ;
+$URI = $_SERVER['REQUEST_URI'] ;
+$Chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$Requête  = $_SERVER['QUERY_STRING'] ?? '';
+
+repartir($Methode, $Chemin,$routes);
